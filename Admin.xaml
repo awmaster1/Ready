@@ -1,0 +1,237 @@
+﻿<Window x:Class="Test.Admin"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Панель администратора" 
+        Height="700" 
+        Width="1200"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Background="#FFF3E0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" Background="#FF9800" Padding="10">
+            <StackPanel>
+                <TextBlock Text="Панель администратора - Управление товарами" 
+                          FontSize="20" 
+                          FontWeight="Bold" 
+                          Foreground="White"/>
+                <TextBlock x:Name="txtUserInfo" 
+                          FontSize="14" 
+                          Foreground="White" 
+                          Margin="0 5 0 0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Панель управления -->
+        <Border Grid.Row="1" Background="#FFE0B2" Padding="10">
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="btnAdd" 
+                       Content="Добавить товар" 
+                       Width="120" 
+                       Height="35" 
+                       Margin="5"
+                       Background="#4CAF50" 
+                       Foreground="White"
+                       FontWeight="Bold"
+                       Click="btnAdd_Click"/>
+
+                <Button x:Name="btnEdit" 
+                       Content="Редактировать" 
+                       Width="120" 
+                       Height="35" 
+                       Margin="5"
+                       Background="#2196F3" 
+                       Foreground="White"
+                       FontWeight="Bold"
+                       Click="btnEdit_Click"/>
+
+                <Button x:Name="btnDelete" 
+                       Content="Удалить" 
+                       Width="120" 
+                       Height="35" 
+                       Margin="5"
+                       Background="#F44336" 
+                       Foreground="White"
+                       FontWeight="Bold"
+                       Click="btnDelete_Click"/>
+
+                <Button x:Name="btnRefresh" 
+                       Content="Обновить" 
+                       Width="120" 
+                       Height="35" 
+                       Margin="5"
+                       Background="#9C27B0" 
+                       Foreground="White"
+                       FontWeight="Bold"
+                       Click="btnRefresh_Click"/>
+
+                <Button x:Name="btnExport" 
+                       Content="Экспорт" 
+                       Width="120" 
+                       Height="35" 
+                       Margin="5"
+                       Background="#607D8B" 
+                       Foreground="White"
+                       FontWeight="Bold"
+                       Click="btnExport_Click"/>
+
+                <Button x:Name="btnExit" 
+                       Content="Выход" 
+                       Width="100" 
+                       Height="35" 
+                       Margin="5"
+                       Background="#795548" 
+                       Foreground="White"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Right"
+                       Click="btnExit_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- DataGrid с товарами -->
+        <DataGrid x:Name="DGridSport" 
+                 Grid.Row="2" 
+                 Margin="10" 
+                 AutoGenerateColumns="False" 
+                 IsReadOnly="True"
+                 SelectionMode="Single"
+                 SelectionUnit="FullRow"
+                 RowDetailsVisibilityMode="VisibleWhenSelected"
+                 CanUserAddRows="False"
+                 CanUserDeleteRows="False"
+                 CanUserReorderColumns="False"
+                 CanUserResizeRows="False"
+                 CanUserSortColumns="True"
+                 AlternatingRowBackground="#FFF8E1"
+                 RowHeight="35"
+                 SelectionChanged="DGridSport_SelectionChanged">
+
+            <DataGrid.Columns>
+                <!-- Колонка с кнопками действий -->
+                <DataGridTemplateColumn Header="Действия" Width="120" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Button x:Name="btnEditRow" 
+                                       Content="✏️" 
+                                       Width="30" 
+                                       Height="30" 
+                                       Margin="2"
+                                       ToolTip="Редактировать"
+                                       Tag="{Binding артикул}"
+                                       Click="btnEditRow_Click"/>
+
+                                <Button x:Name="btnDeleteRow" 
+                                       Content="🗑️" 
+                                       Width="30" 
+                                       Height="30" 
+                                       Margin="2"
+                                       ToolTip="Удалить"
+                                       Tag="{Binding артикул}"
+                                       Click="btnDeleteRow_Click"/>
+
+                                <Button x:Name="btnViewRow" 
+                                       Content="👁️" 
+                                       Width="30" 
+                                       Height="30" 
+                                       Margin="2"
+                                       ToolTip="Просмотр"
+                                       Tag="{Binding артикул}"
+                                       Click="btnViewRow_Click"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <!-- Основные колонки -->
+                <DataGridTextColumn Header="Артикул" 
+                                   Binding="{Binding артикул}" 
+                                   Width="100"
+                                   IsReadOnly="True"/>
+
+                <DataGridTextColumn Header="Наименование" 
+                                   Binding="{Binding наименование}" 
+                                   Width="180"/>
+
+                <DataGridTextColumn Header="Ед. изм." 
+                                   Binding="{Binding единица_измерения}" 
+                                   Width="80"/>
+
+                <DataGridTextColumn Header="Стоимость" 
+                                   Binding="{Binding стоимость, StringFormat={}{0:C}}" 
+                                   Width="100"/>
+
+                <DataGridTextColumn Header="Макс. скидка" 
+                                   Binding="{Binding макс_скидка, StringFormat={}{0}%}" 
+                                   Width="100"/>
+
+                <DataGridTextColumn Header="Производитель" 
+                                   Binding="{Binding производитель}" 
+                                   Width="150"/>
+
+                <DataGridTextColumn Header="Поставщик" 
+                                   Binding="{Binding поставщик}" 
+                                   Width="150"/>
+
+                <DataGridTextColumn Header="Категория" 
+                                   Binding="{Binding категория}" 
+                                   Width="120"/>
+
+                <DataGridTextColumn Header="Тек. скидка" 
+                                   Binding="{Binding действующая_скидка, StringFormat={}{0}%}" 
+                                   Width="90"/>
+
+                <DataGridTextColumn Header="На складе" 
+                                   Binding="{Binding кол_во_на_складе}" 
+                                   Width="90"/>
+
+                <DataGridTextColumn Header="Описание" 
+                                   Binding="{Binding описание}" 
+                                   Width="200"/>
+
+                <DataGridTextColumn Header="Изображение" 
+                                   Binding="{Binding изображение}" 
+                                   Width="150"/>
+            </DataGrid.Columns>
+
+            <!-- Детали строки -->
+            <DataGrid.RowDetailsTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="#FF9800" BorderThickness="1" Margin="10" Padding="10" Background="#FFF8E1">
+                        <StackPanel>
+                            <TextBlock Text="Подробная информация:" FontWeight="Bold" Margin="0 0 0 5"/>
+                            <TextBlock Text="{Binding описание}" TextWrapping="Wrap"/>
+                            <StackPanel Orientation="Horizontal" Margin="0 10 0 0">
+                                <TextBlock Text="Полный путь к изображению: " FontWeight="Bold"/>
+                                <TextBlock Text="{Binding изображение}" Foreground="#1976D2"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </DataGrid.RowDetailsTemplate>
+        </DataGrid>
+
+        <!-- Статусная панель -->
+        <Border Grid.Row="3" Background="#FFE0B2" Padding="10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock x:Name="txtStatus" 
+                          FontWeight="Bold" 
+                          VerticalAlignment="Center"/>
+
+                <TextBlock x:Name="txtSelectedInfo" 
+                          Margin="20 0 0 0" 
+                          VerticalAlignment="Center"
+                          Foreground="#795548"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
